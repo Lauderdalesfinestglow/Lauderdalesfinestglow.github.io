@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Compile verilog to factorio blueprints in the browser.">
+        <title>Verilog 2 Factorio</title>
+        <script src="./yosys/yosysjs.js"></script>
+        <script src="./pako.js"></script>
+        <script src="./ace/ace.js"></script>
+        <script src="index.js" type="module"></script>
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                overflow: hidden;
+
+                display: flex;
+                flex-direction: column;
+            }
+
+            header {
+                display: flex;
+                user-select: none;
+                background-color: #333;
+            }
+
+            .headerbutton {
+                padding: 10px;
+                cursor: pointer;
+            }
+
+            .headerbutton:hover {
+                background-color: gray;
+            }
+
+            a.headerbutton {
+                color: #F8F8F2;
+                text-decoration: none;
+            }
+
+            main {
+                height: 1px;
+                /* weird but works */
+                flex-grow: 1;
+                flex-shrink: 1;
+            }
+
+            main>div {
+                display: none;
+            }
+
+            main>div[selected] {
+                display: initial;
+            }
+
+            textarea {
+                width: 100%;
+                height: 200px;
+            }
+
+            #input {
+                height: 200px;
+            }
+
+            #input {
+                flex-grow: 1;
+            }
+
+            #codeTab[selected] {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            #output {
+                overflow-wrap: anywhere;
+            }
+
+            #console {
+                font-family: monospace;
+                overflow-y: scroll;
+                height: 100%;
+                margin-left: 10px;
+            }
+
+            #console .error {
+                background-color: #D00;
+            }
+
+            #console>div {
+                white-space: pre;
+            }
+
+            #compile {
+                background-color: #0A0;
+            }
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+    </head>
+
+    <body class="ace-monokai">
+        <header>
+            <div class="headerbutton" id="codeButton" class="ace-monokai">Code</div>
+            <div class="headerbutton" id="consoleButton">Console</div>
+            <div class="headerbutton" id="graphButton">Graph</div>
+            <div class="headerbutton" id="blueprintButton">Blueprint</div>
+            <section style="flex-grow: 1;"></section>
+            <a class="headerbutton" href="https://github.com/Redcrafter/verilog2factorio">Source</a>
+            <div class="headerbutton" id="compile">Compile</div>
+        </header>
+        <main>
+            <div id="codeTab" selected>
+                <div id="input"></div>
+            </div>
+            <div id="consoleTab">
+                <div id="console"></div>
+            </div>
+            <div id="graphTab">
+                <svg id="svg"></svg>
+            </div>
+            <div id="blueprintTab">
+                <button id="openFBE" disabled>Open in FBE</button>
+                <div id="output"></div>
+            </div>
+        </main>
+    </body>
+
+</html>
